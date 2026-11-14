@@ -1,0 +1,4 @@
+truck_id,model,capacity_kg,cost_per_km_usd,max_stops_per_route
+TRK-01,Medium Rigid (6T),4000,1.85,6
+TRK-02,Light Duty Reefer (3.5T),4000,1.85,6
+TRK-03,Heavy Hauler (10T),4000,1.85,6

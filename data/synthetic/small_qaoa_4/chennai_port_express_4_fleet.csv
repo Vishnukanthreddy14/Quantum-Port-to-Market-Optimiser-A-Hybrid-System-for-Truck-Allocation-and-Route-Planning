@@ -1,0 +1,2 @@
+truck_id,model,capacity_kg,cost_per_km_usd,max_stops_per_route
+TRK-01,Medium Rigid (6T),3000,1.75,6

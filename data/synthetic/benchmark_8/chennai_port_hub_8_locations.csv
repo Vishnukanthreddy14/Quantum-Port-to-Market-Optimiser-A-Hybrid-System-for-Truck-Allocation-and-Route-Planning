@@ -1,0 +1,10 @@
+location_id,name,type,latitude,longitude,demand_kg
+DEPOT-00,Chennai Port Hub 8 Central Port / Depot,port,13.0827,80.2707,0
+MKT-01,Wholesale Agri Market #1,market,13.096186,80.112357,800
+MKT-02,Central Fish Harbor #2,market,13.128707,80.222305,800
+MKT-03,Grain Bazaar #3,market,13.19243,80.248686,1000
+MKT-04,Cold Storage Hub #4,market,13.210966,80.301073,500
+MKT-05,Supermarket Distribution Center #5,market,13.094671,80.426104,1200
+MKT-06,Organic Produce Terminal #6,market,13.120604,80.37316,1000
+MKT-07,Spice Yard #7,market,13.165147,80.359051,250
+MKT-08,Retail FMCG Depot #8,market,12.908196,80.24538,1000
