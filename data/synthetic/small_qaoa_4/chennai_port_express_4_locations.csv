@@ -1,6 +1,0 @@
-location_id,name,type,latitude,longitude,demand_kg
-DEPOT-00,Chennai Port Express 4 Central Port / Depot,port,13.0827,80.2707,0
-MKT-01,Wholesale Agri Market #1,market,13.040735,80.246607,1200
-MKT-02,Central Fish Harbor #2,market,13.151551,80.23411,1200
-MKT-03,Grain Bazaar #3,market,13.093973,80.321758,600
-MKT-04,Cold Storage Hub #4,market,12.971488,80.281157,750

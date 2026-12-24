@@ -1,0 +1,70 @@
+{
+  "scenario_name": "Chennai North Quick-Test (5 Stops)",
+  "num_locations": 5,
+  "num_markets": 4,
+  "locations": [
+    {
+      "location_id": "DEPOT-00",
+      "name": "Chennai Port (Depot)",
+      "type": "port",
+      "latitude": 13.0844,
+      "longitude": 80.2941,
+      "demand_kg": 0
+    },
+    {
+      "location_id": "MKT-02",
+      "name": "Kasimedu Fishing Harbour & Fish Market",
+      "type": "market",
+      "latitude": 13.1256,
+      "longitude": 80.3012,
+      "demand_kg": 950
+    },
+    {
+      "location_id": "MKT-03",
+      "name": "Madhavaram Grain & Perishable Market",
+      "type": "market",
+      "latitude": 13.1489,
+      "longitude": 80.2314,
+      "demand_kg": 1100
+    },
+    {
+      "location_id": "MKT-04",
+      "name": "George Town Wholesale Merchant Bazaar",
+      "type": "market",
+      "latitude": 13.0903,
+      "longitude": 80.2842,
+      "demand_kg": 750
+    },
+    {
+      "location_id": "MKT-11",
+      "name": "Ennore Thermal & Cargo Supply Hub",
+      "type": "market",
+      "latitude": 13.2012,
+      "longitude": 80.3245,
+      "demand_kg": 1050
+    }
+  ],
+  "distance_matrix_km": [
+    [0.0, 4.65, 9.88, 1.26, 13.4],
+    [4.65, 0.0, 7.99, 4.34, 8.78],
+    [9.88, 7.99, 0.0, 8.67, 11.64],
+    [1.26, 4.34, 8.67, 0.0, 13.08],
+    [13.4, 8.78, 11.64, 13.08, 0.0]
+  ],
+  "fleet": [
+    {
+      "truck_id": "TRK-01",
+      "model": "Eicher Pro 2049 (4T Reefer)",
+      "capacity_kg": 2500,
+      "cost_per_km_usd": 1.6,
+      "max_stops_per_route": 3
+    },
+    {
+      "truck_id": "TRK-02",
+      "model": "Tata 407 Gold (3.5T)",
+      "capacity_kg": 2500,
+      "cost_per_km_usd": 1.5,
+      "max_stops_per_route": 3
+    }
+  ]
+}

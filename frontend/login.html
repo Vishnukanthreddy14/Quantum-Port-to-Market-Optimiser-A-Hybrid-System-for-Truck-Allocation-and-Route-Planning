@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — QubitLab Quantum Optimizer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f6f9f4;
+      color: #133f36;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-grotesk {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #f6f9f4;
+      border-bottom: 1px solid #cfdbcd;
+    }
+    .nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 80px);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      text-decoration: none;
+      user-select: none;
+    }
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      color: #133f36;
+      letter-spacing: -0.02em;
+    }
+    .brand-reg {
+      font-size: 12px;
+      color: #133f36;
+      margin-left: 2px;
+      margin-top: 2px;
+    }
+    .back-link {
+      font-size: 14px;
+      color: #586f65;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: #133f36;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #cfdbcd;
+      border-radius: 16px;
+      padding: clamp(28px, 5vw, 44px);
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px -10px rgba(19, 63, 54, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #586f65;
+      background-color: #e7efdf;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    .auth-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #133f36;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .auth-subtitle {
+      font-size: 14px;
+      color: #586f65;
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #133f36;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #cfdbcd;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #133f36;
+      background-color: #fbfdf9;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: #133f36;
+      box-shadow: 0 0 0 3px rgba(19, 63, 54, 0.1);
+    }
+    .form-row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .forgot-link {
+      font-size: 12px;
+      color: #586f65;
+      text-decoration: none;
+    }
+    .forgot-link:hover {
+      text-decoration: underline;
+      color: #133f36;
+    }
+    .btn-submit {
+      width: 100%;
+      height: 50px;
+      background-color: #133f36;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: background-color 0.2s;
+    }
+    .btn-submit:hover {
+      background-color: #0c2822;
+    }
+    .auth-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eef3e9;
+      font-size: 13px;
+      color: #586f65;
+    }
+    .auth-footer a {
+      color: #133f36;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Success banner */
+    .success-msg {
+      display: none;
+      background-color: #d8edc9;
+      color: #133f36;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">qubitlab</span>
+        <span class="brand-reg">®</span>
+      </a>
+      <a href="index.html" class="back-link">
+        ← Back to Overview
+      </a>
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <main>
+    <div class="auth-card">
+      <div class="badge">SECURE WORKSPACE</div>
+      <h1 class="auth-title">Log in to QubitLab</h1>
+      <p class="auth-subtitle">Access the Quantum Port-to-Market Optimizer system</p>
+
+      <div id="successMsg" class="success-msg">
+        ✓ Login successful! Redirecting to dashboard...
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username or Email</label>
+          <input 
+            type="text" 
+            class="form-input" 
+            id="usernameOrEmail" 
+            placeholder="username or name@company.com" 
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <div class="form-row-between">
+            <label class="form-label" style="margin-bottom: 0;">Password</label>
+            <a href="#" class="forgot-link" onclick="alert('Password reset link sent to registered email.')">Forgot password?</a>
+          </div>
+          <input 
+            type="password" 
+            class="form-input" 
+            id="loginPassword" 
+            placeholder="••••••••••••" 
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <span>Log in</span>
+          <span style="font-family: monospace;">↗</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don’t have an account? <a href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('usernameOrEmail').value.trim();
+      const success = document.getElementById('successMsg');
+      
+      localStorage.setItem('qubitlab_user', identifier);
+      success.style.display = 'block';
+      
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
